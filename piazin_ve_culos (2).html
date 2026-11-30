@@ -1,0 +1,4073 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Piazin Veículos — Garagem Digital</title>
+
+  <!-- Fontes modernas com fallback seguro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & TEMAS (100% AUTÔNOMO, SEM DEPENDÊNCIA DE CDN)
+    ========================================================================= */
+    :root {
+      --bg-app: #09090b;
+      --bg-surface: #121215;
+      --bg-surface-2: #18181c;
+      --bg-surface-3: #222228;
+      --bg-hover: rgba(255, 255, 255, 0.06);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+
+      --accent: #ffffff;
+      --accent-text: #09090b;
+      --accent-hover: #e4e4e7;
+
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.14);
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --radius-full: 9999px;
+
+      --sidebar-w: 260px;
+      --nav-mobile-h: 68px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f4f5f7;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f8f9fb;
+      --bg-surface-3: #eceef2;
+      --bg-hover: rgba(9, 9, 11, 0.05);
+      --border-subtle: rgba(9, 9, 11, 0.08);
+      --border-strong: rgba(9, 9, 11, 0.16);
+
+      --text-primary: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+
+      --accent: #09090b;
+      --accent-text: #ffffff;
+      --accent-hover: #27272a;
+
+      --emerald: #059669;
+      --emerald-bg: rgba(5, 150, 105, 0.12);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.12);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.12);
+      --blue: #2563eb;
+      --blue-bg: rgba(37, 99, 235, 0.12);
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 22px 54px rgba(15, 23, 42, 0.14);
+    }
+
+    /* =========================================================================
+       2. RESET & BASE
+    ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    body.privacy-on .money-val {
+      filter: blur(7px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* =========================================================================
+       3. TELAS DE AUTENTICAÇÃO FULL-SCREEN AUTOMOTIVA (LOGIN & VERIFICAÇÃO)
+    ========================================================================= */
+    .auth-screen {
+      position: fixed;
+      inset: 0;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-y: auto;
+      z-index: 50;
+      /* Fallback escuro automotivo sofisticado caso a foto demore ou não carregue */
+      background-color: #070709;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(59, 130, 246, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.10), transparent 45%),
+        linear-gradient(160deg, rgba(9, 9, 12, 0.72) 0%, rgba(7, 7, 10, 0.88) 60%, rgba(5, 5, 7, 0.96) 100%),
+        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=85');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(16, 16, 20, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 26px;
+      padding: 32px 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: #f4f4f5;
+      animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .auth-brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .auth-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #ffffff, #d4d4d8);
+      color: #09090b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.14);
+    }
+
+    .auth-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .auth-subtitle {
+      font-size: 13px;
+      color: #a1a1aa;
+      margin-top: 4px;
+    }
+
+    .btn-google {
+      width: 100%;
+      height: 46px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #09090b;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-google:hover {
+      background: #f4f4f5;
+      transform: translateY(-1px);
+    }
+
+    .btn-google:active {
+      transform: scale(0.99);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #71717a;
+      font-weight: 600;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab-btn {
+      height: 36px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #a1a1aa;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .auth-field {
+      margin-bottom: 14px;
+    }
+
+    .auth-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .auth-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #d4d4d8;
+    }
+
+    .auth-link-sm {
+      font-size: 12px;
+      font-weight: 500;
+      color: #a1a1aa;
+      transition: color 0.15s;
+    }
+
+    .auth-link-sm:hover {
+      color: #ffffff;
+    }
+
+    .auth-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .auth-input::placeholder {
+      color: #71717a;
+    }
+
+    .auth-input:focus {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+    }
+
+    .auth-feedback {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .auth-feedback.error {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      color: #fca5a5;
+    }
+
+    .auth-feedback.success {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+    }
+
+    .btn-auth-submit {
+      width: 100%;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #27272a, #18181b);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+      margin-top: 4px;
+    }
+
+    .btn-auth-submit:hover {
+      background: linear-gradient(135deg, #3f3f46, #27272a);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-auth-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .auth-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .verify-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fbbf24;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .verify-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    /* =========================================================================
+       4. LAYOUT DO APLICATIVO PRINCIPAL (SIDEBAR DESKTOP + BOTTOM NAV MOBILE)
+    ========================================================================= */
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar {
+      display: none;
+    }
+
+    .mobile-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    [data-theme="light"] .mobile-topbar {
+      background: rgba(244, 245, 247, 0.88);
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-surface-2);
+    }
+
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px calc(var(--nav-mobile-h) + env(safe-area-inset-bottom, 0px) + 28px);
+    }
+
+    /* Bottom Navigation Mobile */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: rgba(18, 18, 21, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    [data-theme="light"] .bottom-nav {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .bottom-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--text-primary);
+    }
+
+    .nav-badge-dot {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 14px);
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--red);
+    }
+
+    @media (min-width: 860px) {
+      .app-shell {
+        flex-direction: row;
+      }
+
+      .mobile-topbar,
+      .bottom-nav {
+        display: none;
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        width: var(--sidebar-w);
+        flex-shrink: 0;
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        background: var(--bg-surface);
+        border-right: 1px solid var(--border-subtle);
+        padding: 20px 14px;
+      }
+
+      .sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 8px 20px;
+      }
+
+      .sidebar-nav {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .sidebar-nav-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px 12px;
+        border-radius: 13px;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        transition: all 0.15s ease;
+        text-align: left;
+      }
+
+      .sidebar-nav-btn:hover {
+        background: var(--bg-hover);
+        color: var(--text-primary);
+      }
+
+      .sidebar-nav-btn.active {
+        background: var(--accent);
+        color: var(--accent-text);
+        font-weight: 600;
+      }
+
+      .sidebar-badge {
+        margin-left: auto;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 99px;
+        background: var(--red);
+        color: #ffffff;
+      }
+
+      .sidebar-footer {
+        padding-top: 14px;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .sidebar-tools {
+        display: flex;
+        gap: 6px;
+      }
+
+      .sidebar-tools .icon-btn {
+        flex: 1;
+        width: auto;
+      }
+
+      .main-content {
+        padding: 28px 32px 44px;
+      }
+    }
+
+    /* Perfil & Sync */
+    .user-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .user-chip-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-meta {
+      min-width: 0;
+    }
+
+    .user-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-email {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--amber);
+    }
+
+    .sync-dot.online {
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    }
+
+    /* =========================================================================
+       5. COMPONENTES DE UI (CARDS, BOTÕES, CHIPS, FORMULÁRIOS)
+    ========================================================================= */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .page-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-3);
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.22);
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .badge-ok { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-warn { background: var(--amber-bg); color: var(--amber); }
+    .badge-danger { background: var(--red-bg); color: var(--red); }
+    .badge-neutral { background: var(--bg-surface-3); color: var(--text-secondary); }
+
+    /* Placa Mercosul estilizada */
+    .plate-badge {
+      display: inline-flex;
+      flex-direction: column;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: #09090b;
+      min-width: 86px;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .plate-top {
+      background: #003399;
+      color: #ffffff;
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 2px 4px;
+    }
+
+    .plate-code {
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 6px;
+    }
+
+    /* =========================================================================
+       6. ONBOARDING & DASHBOARD HERO / KPIS / GRÁFICO / TIMELINE
+    ========================================================================= */
+    .onboarding-box {
+      max-width: 540px;
+      margin: 36px auto;
+      text-align: center;
+      padding: 36px 24px;
+    }
+
+    .onboarding-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--text-primary);
+    }
+
+    .onboarding-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    /* Hero do Veículo */
+    .hero-card {
+      background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-2) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .vehicle-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vehicle-select {
+      height: 38px;
+      padding: 0 32px 0 12px;
+      border-radius: 12px;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .hero-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-car-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-odo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .odo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: border-color 0.15s;
+    }
+
+    .odo-pill:hover {
+      border-color: var(--border-strong);
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .hero-actions {
+        width: auto;
+        display: flex;
+      }
+    }
+
+    /* Grid de 3 KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--bg-surface-3);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .fill-ok { background: var(--emerald); }
+    .fill-warn { background: var(--amber); }
+    .fill-danger { background: var(--red); }
+
+    /* Grid Dashboard Inferior (Gráfico + Timeline) */
+    .dash-lower {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .dash-lower {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 220px;
+    }
+
+    .chart-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Listas & Timeline */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .list-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .row-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .row-icon.fuel { background: var(--blue-bg); color: var(--blue); }
+    .row-icon.maint { background: var(--amber-bg); color: var(--amber); }
+
+    .row-info {
+      min-width: 0;
+    }
+
+    .row-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .row-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .row-amount {
+      text-align: right;
+    }
+
+    .row-val {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .row-subval {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    .mini-btn:hover {
+      background: var(--bg-surface-3);
+      color: var(--text-primary);
+    }
+
+    .mini-btn.del:hover {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    /* Chips & Filtros */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    .search-input {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+      min-width: 200px;
+      flex: 1;
+    }
+
+    .search-input:focus {
+      border-color: var(--border-strong);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface-3);
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       7. ASSISTENTE IA (CHAT)
+    ========================================================================= */
+    .chat-card {
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 180px);
+      min-height: 460px;
+      max-height: 700px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-bubble {
+      max-width: 85%;
+      padding: 12px 15px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: var(--accent-text);
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-bubble.ai {
+      align-self: flex-start;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+    }
+
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface-2);
+    }
+
+    .quick-prompt-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 99px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .quick-prompt-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .chat-input {
+      flex: 1;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .chat-input:focus {
+      border-color: var(--border-strong);
+    }
+
+    /* =========================================================================
+       8. MODAIS INTELIGENTES & TOASTS
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px 24px 0 0;
+      padding: 22px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.22s ease;
+    }
+
+    @media (min-width: 600px) {
+      .modal-box {
+        border-radius: 24px;
+        padding: 24px;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-control:focus {
+      border-color: var(--border-strong);
+    }
+
+    textarea.form-control {
+      height: auto;
+      padding: 10px 13px;
+      resize: vertical;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    /* Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 99px;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .switch-slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 2px;
+      top: 2px;
+      border-radius: 99px;
+      background: #ffffff;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .switch-slider {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .switch input:checked + .switch-slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Caixa de Prévia em Tempo Real */
+    .preview-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-surface-2);
+      border: 1px dashed var(--border-strong);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .preview-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .preview-val {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast {
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .toast.success { border-left: 3px solid var(--emerald); }
+    .toast.error { border-left: 3px solid var(--red); }
+    .toast.warning { border-left: 3px solid var(--amber); }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. TELA DE LOGIN DEDICADA (FULL-SCREEN AUTOMOTIVA)
+  ========================================================================= -->
+  <section id="auth-view" class="auth-screen" aria-label="Acesso ao Piazin Veículos">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+            <circle cx="7" cy="17" r="2"/>
+            <path d="M9 17h6"/>
+            <circle cx="17" cy="17" r="2"/>
+          </svg>
+        </div>
+        <h1 class="auth-title">Piazin Veículos</h1>
+        <p class="auth-subtitle">Sua garagem digital inteligente</p>
+      </div>
+
+      <!-- Botão Google com ícone oficial 20x20px fixo -->
+      <button id="btn-google-login" type="button" class="btn-google">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+          <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span>Continuar com Google</span>
+      </button>
+
+      <div class="auth-divider">ou acesse com e-mail</div>
+
+      <!-- Abas Pílula: Entrar | Criar conta -->
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab-btn active" data-auth-mode="login">Entrar</button>
+        <button type="button" class="auth-tab-btn" data-auth-mode="register">Criar conta</button>
+      </div>
+
+      <!-- Mensagem inline de erro/sucesso -->
+      <div id="auth-feedback" class="auth-feedback hidden" role="alert"></div>
+
+      <form id="auth-email-form" novalidate>
+        <div class="auth-field">
+          <div class="auth-label-row">
+            <label for="auth-email" class="auth-label">E-mail</label>
+          </div>
+          <input id="auth-email" type="email" class="auth-input" placeholder="seuemail@exemplo.com" autocomplete="email" required />
+        </div>
+
+        <div class="auth-field">
+          <div class="auth-label-row">
+            <label for="auth-password" class="auth-label">Senha</label>
+            <button type="button" id="btn-forgot-password" class="auth-link-sm">Esqueci minha senha</button>
+          </div>
+          <input id="auth-password" type="password" class="auth-input" placeholder="Mínimo 6 caracteres" autocomplete="current-password" minlength="6" required />
+        </div>
+
+        <button id="auth-submit-btn" type="submit" class="btn-auth-submit">Entrar na garagem</button>
+      </form>
+
+      <div class="auth-footer">
+        <button type="button" id="btn-guest-mode" class="auth-link-sm">Testar sem conta (modo local)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       2. TELA SEPARADA DE VERIFICAÇÃO DE E-MAIL
+  ========================================================================= -->
+  <section id="verify-email-view" class="auth-screen hidden" aria-label="Verificação de e-mail">
+    <div class="auth-card" style="text-align: center;">
+      <div class="verify-icon-wrap">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+      </div>
+      <h2 class="auth-title" style="font-size: 21px;">Confirme seu e-mail</h2>
+      <p class="auth-subtitle" style="margin-top: 8px; line-height: 1.55;">
+        Enviamos um link de confirmação para <strong id="verify-email-address" style="color: #fff;">—</strong>.<br/>
+        Abra sua caixa de entrada (ou pasta de Spam) e clique no link para liberar o acesso.
+      </p>
+
+      <div id="verify-feedback" class="auth-feedback hidden" style="margin-top: 14px; text-align: left;"></div>
+
+      <div class="verify-actions">
+        <button id="btn-check-verified" type="button" class="btn-google">Já confirmei meu e-mail</button>
+        <button id="btn-resend-verify" type="button" class="btn-auth-submit" style="margin-top: 0;">Reenviar link</button>
+        <button id="btn-verify-signout" type="button" class="auth-link-sm" style="padding: 8px;">Sair e usar outra conta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. APLICATIVO PRINCIPAL (PIAZIN VEÍCULOS)
+  ========================================================================= -->
+  <div id="app" class="app-shell hidden">
+
+    <!-- Sidebar Desktop -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-inline">
+          <div class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+              <circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>
+            </svg>
+          </div>
+          <span class="brand-name">Piazin Veículos</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navegação principal">
+        <button type="button" class="sidebar-nav-btn active" data-tab="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" data-tab="fuel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+          <span>Abastecimentos</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" data-tab="maintenance">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Manutenções</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" data-tab="alerts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span>Alertas</span>
+          <span id="sidebar-alert-count" class="sidebar-badge hidden">0</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" data-tab="ai">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          <span>Assistente IA</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-pill">
+          <span id="cloud-dot" class="sync-dot"></span>
+          <span id="cloud-status-text">Conectando...</span>
+        </div>
+
+        <div class="sidebar-tools">
+          <button type="button" class="icon-btn" data-action="toggle-privacy" title="Modo Privacidade">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-action="toggle-theme" title="Alternar tema Claro/Escuro">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-action="open-settings" title="Configurações">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+
+        <div class="user-chip">
+          <div class="user-chip-left">
+            <div id="sidebar-avatar" class="avatar">PV</div>
+            <div class="user-meta">
+              <div id="sidebar-user-name" class="user-name">Visitante</div>
+              <div id="sidebar-user-email" class="user-email">Modo local</div>
+            </div>
+          </div>
+          <button type="button" class="mini-btn del" data-action="auth-signout" title="Sair">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Topbar Mobile -->
+    <header class="mobile-topbar">
+      <div class="brand-inline">
+        <div class="brand-mark">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+        </div>
+        <span class="brand-name">Piazin Veículos</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-action="toggle-privacy" title="Privacidade">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-action="toggle-theme" title="Tema">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-action="open-settings" title="Configurações">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+
+      <!-- Onboarding (Garagem Vazia) -->
+      <section id="onboarding-view" class="card onboarding-box hidden">
+        <div class="onboarding-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+        </div>
+        <h2 class="page-title">Sua garagem está pronta</h2>
+        <p class="page-subtitle" style="margin-top: 8px; max-width: 400px; margin-inline: auto;">
+          Cadastre seu primeiro veículo para acompanhar consumo real (km/L), alertas de troca de óleo e histórico de revisões.
+        </p>
+        <div class="onboarding-actions">
+          <button type="button" class="btn btn-primary" data-action="open-vehicle-modal">+ Adicionar veículo</button>
+          <button type="button" class="btn btn-secondary" data-action="load-sample">Explorar com exemplo</button>
+        </div>
+      </section>
+
+      <!-- ABA: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel hidden">
+        <div class="hero-card">
+          <div class="hero-top">
+            <div class="vehicle-picker">
+              <select id="vehicle-select" class="vehicle-select" aria-label="Selecionar veículo"></select>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-vehicle-modal">+ Veículo</button>
+            </div>
+            <span id="hero-status-badge" class="badge badge-ok">Em dia</span>
+          </div>
+
+          <div class="hero-body">
+            <div class="hero-info">
+              <div class="hero-title-row">
+                <h2 id="hero-car-title" class="hero-car-name">—</h2>
+                <div class="plate-badge">
+                  <span class="plate-top">BRASIL</span>
+                  <span id="hero-plate" class="plate-code">ABC1D23</span>
+                </div>
+              </div>
+              <div class="hero-odo-row">
+                <button type="button" class="odo-pill" data-action="open-odo-modal" title="Atualizar odômetro">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                  <span id="hero-km">0 km</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.6;"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                </button>
+                <span id="hero-year-fuel" style="font-size: 12.5px; color: var(--text-secondary);"></span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-action="open-fuel-modal">+ Abastecer</button>
+              <button type="button" class="btn btn-secondary" data-action="open-maint-modal">+ Manutenção</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 KPIs Principais -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Próxima Troca de Óleo</span>
+              <span id="kpi-oil-badge" class="badge badge-neutral">Sem registro</span>
+            </div>
+            <div id="kpi-oil-val" class="kpi-value">—</div>
+            <div class="progress-track">
+              <div id="kpi-oil-bar" class="progress-fill fill-ok" style="width: 0%;"></div>
+            </div>
+            <div id="kpi-oil-sub" class="kpi-sub">Registre uma troca de óleo para acompanhar</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Consumo do Mês</span>
+              <span id="kpi-fuel-delta" class="badge badge-neutral">—</span>
+            </div>
+            <div id="kpi-fuel-val" class="kpi-value">— km/L</div>
+            <div class="kpi-sub">
+              <span>Custo por km</span>
+              <strong id="kpi-cost-km" class="money-val">—</strong>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Gastos do Mês</span>
+              <span id="kpi-month-label" class="badge badge-neutral">Mês atual</span>
+            </div>
+            <div id="kpi-spend-val" class="kpi-value money-val">R$ 0,00</div>
+            <div class="kpi-sub">
+              <span>Combustível: <strong id="kpi-spend-fuel" class="money-val">R$ 0</strong></span>
+              <span>Oficina: <strong id="kpi-spend-maint" class="money-val">R$ 0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráfico + Linha do Tempo -->
+        <div class="dash-lower">
+          <div class="card">
+            <div class="section-title-row">
+              <h3 class="section-title">Evolução do Consumo (km/L)</h3>
+              <span style="font-size: 12px; color: var(--text-muted);">Média mensal real</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="consumption-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title-row">
+              <h3 class="section-title">Atividade Recente</h3>
+              <button type="button" class="auth-link-sm" data-goto-tab="fuel">Ver tudo</button>
+            </div>
+            <div id="recent-timeline" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA: ABASTECIMENTOS -->
+      <section id="tab-fuel" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Abastecimentos</h2>
+            <p class="page-subtitle">Cálculo real de km/L entre tanques cheios</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-action="open-fuel-modal">+ Abastecer</button>
+        </div>
+
+        <div class="filter-bar">
+          <select id="fuel-month-filter" class="vehicle-select" aria-label="Filtrar por mês">
+            <option value="all">Todos os meses</option>
+          </select>
+          <span id="fuel-summary-pill" class="badge badge-neutral">0 registros</span>
+        </div>
+
+        <div id="fuel-list" class="item-list"></div>
+      </section>
+
+      <!-- ABA: MANUTENÇÕES -->
+      <section id="tab-maintenance" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Manutenções</h2>
+            <p class="page-subtitle">Histórico completo de óleo, filtros e revisões</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-action="open-maint-modal">+ Manutenção</button>
+        </div>
+
+        <div class="filter-bar">
+          <input id="maint-search" type="search" class="search-input" placeholder="Buscar serviço, filtro ou oficina..." />
+        </div>
+        <div id="maint-cat-chips" class="filter-bar"></div>
+
+        <div id="maint-list" class="item-list"></div>
+      </section>
+
+      <!-- ABA: ALERTAS -->
+      <section id="tab-alerts" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Alertas & Vencimentos</h2>
+            <p class="page-subtitle">Ordenados por urgência de quilometragem ou data</p>
+          </div>
+          <button type="button" id="btn-enable-notif" class="btn btn-secondary">Ativar notificações</button>
+        </div>
+
+        <div id="alerts-list" class="item-list"></div>
+      </section>
+
+      <!-- ABA: ASSISTENTE IA -->
+      <section id="tab-ai" class="tab-panel hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Assistente IA</h2>
+            <p class="page-subtitle">Tire dúvidas usando os dados reais do seu veículo</p>
+          </div>
+          <button type="button" id="btn-clear-chat" class="btn btn-secondary btn-sm">Limpar conversa</button>
+        </div>
+
+        <div class="card chat-card">
+          <div id="chat-messages" class="chat-messages"></div>
+
+          <div class="quick-prompts">
+            <button type="button" class="quick-prompt-btn" data-prompt="Quantos km e dias faltam para a próxima troca de óleo?">Quantos km faltam p/ trocar o óleo?</button>
+            <button type="button" class="quick-prompt-btn" data-prompt="Analise minha média de consumo: meu carro está bebendo mais ou menos?">Consumo subiu ou desceu?</button>
+            <button type="button" class="quick-prompt-btn" data-prompt="Faça um resumo dos meus gastos recentes com combustível e oficina.">Resumo dos meus gastos</button>
+            <button type="button" class="quick-prompt-btn" data-prompt="Quais filtros e manutenções preventivas devo programar em seguida?">Próximas revisões</button>
+          </div>
+
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" type="text" class="chat-input" placeholder="Pergunte sobre consumo, óleo, revisões..." autocomplete="off" required />
+            <button id="chat-send-btn" type="submit" class="btn btn-primary">Enviar</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Mobile -->
+    <nav class="bottom-nav" aria-label="Menu inferior">
+      <button type="button" class="bottom-nav-btn active" data-tab="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Início</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="fuel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+        <span>Combustível</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="maintenance">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span>Oficina</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="alerts">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span>Alertas</span>
+        <span id="mobile-alert-dot" class="nav-badge-dot hidden"></span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="ai">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        <span>IA</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================================
+       4. MODAIS INTELIGENTES
+  ========================================================================= -->
+
+  <!-- Modal: Abastecer -->
+  <div id="fuel-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="fuel-modal-title" class="modal-title">Novo Abastecimento</h3>
+        <button type="button" class="mini-btn" data-close-modal="fuel-modal" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="fuel-form">
+        <input type="hidden" id="fuel-edit-id" />
+
+        <div class="form-group">
+          <label class="form-label">Combustível</label>
+          <div id="fuel-type-pills" class="pill-group">
+            <button type="button" class="pill-btn active" data-fuel-type="Gasolina">Gasolina</button>
+            <button type="button" class="pill-btn" data-fuel-type="Etanol">Etanol</button>
+            <button type="button" class="pill-btn" data-fuel-type="Diesel">Diesel</button>
+            <button type="button" class="pill-btn" data-fuel-type="GNV">GNV</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fuel-date" class="form-label">Data</label>
+            <input id="fuel-date" type="date" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="fuel-odo" class="form-label">Odômetro (km)</label>
+            <input id="fuel-odo" type="number" min="0" step="1" class="form-control" placeholder="Ex: 48200" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fuel-liters" class="form-label">Litros abastecidos</label>
+            <input id="fuel-liters" type="number" min="0.1" step="0.01" class="form-control" placeholder="Ex: 38.5" required />
+          </div>
+          <div class="form-group">
+            <label for="fuel-total" class="form-label">Valor total (R$)</label>
+            <input id="fuel-total" type="number" min="0.1" step="0.01" class="form-control" placeholder="Ex: 235.00" required />
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <div style="font-size: 13.5px; font-weight: 600;">Encheu o tanque?</div>
+            <div style="font-size: 11.5px; color: var(--text-secondary);">Usado para calcular a média real (km/L)</div>
+          </div>
+          <label class="switch">
+            <input id="fuel-full" type="checkbox" checked />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <!-- Prévia em Tempo Real -->
+        <div class="preview-box">
+          <div>
+            <div class="preview-label">Preço / L</div>
+            <div id="prev-price-l" class="preview-val">—</div>
+          </div>
+          <div>
+            <div class="preview-label">Rodados</div>
+            <div id="prev-km-diff" class="preview-val">—</div>
+          </div>
+          <div>
+            <div class="preview-label">Média Est.</div>
+            <div id="prev-kml" class="preview-val">—</div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="fuel-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar abastecimento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Manutenção -->
+  <div id="maint-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="maint-modal-title" class="modal-title">Nova Manutenção</h3>
+        <button type="button" class="mini-btn" data-close-modal="maint-modal" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="maint-form">
+        <input type="hidden" id="maint-edit-id" />
+
+        <div class="form-group">
+          <label class="form-label">Categoria</label>
+          <div id="maint-cat-pills" class="pill-group">
+            <button type="button" class="pill-btn active" data-maint-cat="Óleo e Filtros">Óleo e Filtros</button>
+            <button type="button" class="pill-btn" data-maint-cat="Freios">Freios</button>
+            <button type="button" class="pill-btn" data-maint-cat="Pneus">Pneus</button>
+            <button type="button" class="pill-btn" data-maint-cat="Suspensão">Suspensão</button>
+            <button type="button" class="pill-btn" data-maint-cat="Elétrica">Elétrica</button>
+            <button type="button" class="pill-btn" data-maint-cat="Outros">Outros</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="maint-title" class="form-label">Descrição do serviço</label>
+          <input id="maint-title" type="text" class="form-control" placeholder="Ex: Troca de óleo 5W30 + filtros" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Checklist rápido (opcional)</label>
+          <div id="maint-checklist-pills" class="pill-group">
+            <button type="button" class="pill-btn" data-check-item="Óleo do Motor">Óleo do Motor</button>
+            <button type="button" class="pill-btn" data-check-item="Filtro de Óleo">Filtro de Óleo</button>
+            <button type="button" class="pill-btn" data-check-item="Filtro de Ar">Filtro de Ar</button>
+            <button type="button" class="pill-btn" data-check-item="Filtro de Combustível">Filtro de Combustível</button>
+            <button type="button" class="pill-btn" data-check-item="Filtro de Cabine">Filtro de Cabine</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="maint-date" class="form-label">Data</label>
+            <input id="maint-date" type="date" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="maint-odo" class="form-label">Odômetro (km)</label>
+            <input id="maint-odo" type="number" min="0" step="1" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="maint-cost" class="form-label">Valor gasto (R$)</label>
+            <input id="maint-cost" type="number" min="0" step="0.01" class="form-control" placeholder="Ex: 380.00" required />
+          </div>
+          <div class="form-group">
+            <label for="maint-shop" class="form-label">Oficina / Local</label>
+            <input id="maint-shop" type="text" class="form-control" placeholder="Opcional" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Atalhos para programar próxima troca</label>
+          <div class="pill-group" style="margin-bottom: 10px;">
+            <button type="button" class="pill-btn" data-add-km="5000">+5.000 km</button>
+            <button type="button" class="pill-btn" data-add-km="7000">+7.000 km</button>
+            <button type="button" class="pill-btn" data-add-km="10000">+10.000 km</button>
+            <button type="button" class="pill-btn" data-add-months="6">+6 meses</button>
+            <button type="button" class="pill-btn" data-add-months="12">+12 meses</button>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label for="maint-next-km" class="form-label">Próximo km</label>
+              <input id="maint-next-km" type="number" min="0" step="1" class="form-control" placeholder="Opcional" />
+            </div>
+            <div>
+              <label for="maint-next-date" class="form-label">Próxima data</label>
+              <input id="maint-next-date" type="date" class="form-control" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="maint-notes" class="form-label">Observações</label>
+          <textarea id="maint-notes" rows="2" class="form-control" placeholder="Marca do óleo, garantia, peças..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="maint-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar manutenção</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Veículo -->
+  <div id="vehicle-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="vehicle-modal-title" class="modal-title">Adicionar Veículo</h3>
+        <button type="button" class="mini-btn" data-close-modal="vehicle-modal" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="vehicle-form">
+        <input type="hidden" id="vehicle-edit-id" />
+        <div class="form-group">
+          <label for="veh-name" class="form-label">Modelo / Apelido</label>
+          <input id="veh-name" type="text" class="form-control" placeholder="Ex: Honda Civic Touring" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="veh-year" class="form-label">Ano</label>
+            <input id="veh-year" type="number" min="1950" max="2030" class="form-control" placeholder="2022" required />
+          </div>
+          <div class="form-group">
+            <label for="veh-plate" class="form-label">Placa</label>
+            <input id="veh-plate" type="text" maxlength="8" class="form-control" placeholder="ABC1D23" style="text-transform: uppercase;" required />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="veh-km" class="form-label">Odômetro atual (km)</label>
+            <input id="veh-km" type="number" min="0" step="1" class="form-control" placeholder="45000" required />
+          </div>
+          <div class="form-group">
+            <label for="veh-fuel" class="form-label">Combustível padrão</label>
+            <select id="veh-fuel" class="form-control">
+              <option value="Gasolina">Gasolina</option>
+              <option value="Flex">Flex (Gasolina/Etanol)</option>
+              <option value="Etanol">Etanol</option>
+              <option value="Diesel">Diesel</option>
+              <option value="GNV">GNV</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="vehicle-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar veículo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Odômetro Rápido -->
+  <div id="odo-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 380px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Atualizar Odômetro</h3>
+        <button type="button" class="mini-btn" data-close-modal="odo-modal" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="odo-form">
+        <div class="form-group">
+          <label for="odo-input" class="form-label">Quilometragem atual (km)</label>
+          <input id="odo-input" type="number" min="0" step="1" class="form-control" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="odo-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Atualizar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Configurações -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Configurações & Garagem</h3>
+        <button type="button" class="mini-btn" data-close-modal="settings-modal" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Conta</label>
+        <div class="user-chip">
+          <div class="user-chip-left">
+            <div id="settings-avatar" class="avatar">PV</div>
+            <div class="user-meta">
+              <div id="settings-user-name" class="user-name">Visitante</div>
+              <div id="settings-user-email" class="user-email">Modo local</div>
+            </div>
+          </div>
+          <button id="settings-auth-btn" type="button" class="btn btn-danger btn-sm" data-action="auth-signout">Sair</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <label class="form-label" style="margin: 0;">Meus Veículos</label>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="open-vehicle-modal">+ Novo</button>
+        </div>
+        <div id="settings-vehicles-list" class="item-list"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Dados de Teste</label>
+        <button type="button" class="btn btn-secondary" style="width: 100%;" data-action="load-sample">Carregar veículo de exemplo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmação Genérica (substitui confirm()) -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 380px;">
+      <div class="modal-header">
+        <h3 id="confirm-title" class="modal-title">Confirmar ação</h3>
+      </div>
+      <p id="confirm-message" style="font-size: 13.5px; color: var(--text-secondary);"></p>
+      <div class="modal-footer">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       5. JAVASCRIPT MODULAR (FIREBASE v10 + LÓGICA REAL + CANVAS + GEMINI)
+  ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendEmailVerification,
+      sendPasswordResetEmail,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Credenciais do projeto Firebase Piazin Veículos
+    const firebaseConfig = {
+      apiKey: "AIzaSyCqBXisqF-Loht88FhOtJgrhMwA2iOiM8g",
+      authDomain: "piazin-veiculos.firebaseapp.com",
+      projectId: "piazin-veiculos",
+      storageBucket: "piazin-veiculos.firebasestorage.app",
+      messagingSenderId: "922745713017",
+      appId: "1:922745713017:web:86b70fcfa753b98d047fa8"
+    };
+
+    const MAINT_CATEGORIES = ['Todas', 'Óleo e Filtros', 'Freios', 'Pneus', 'Suspensão', 'Elétrica', 'Outros'];
+    const LOCAL_KEY = 'piazin_veiculos_local_v2';
+
+    const state = {
+      user: null,
+      guestMode: false,
+      cloudEnabled: false,
+      authMode: 'login',
+      theme: 'dark',
+      privacy: false,
+      activeTab: 'dashboard',
+      vehicles: [],
+      fuelLogs: [],
+      maintLogs: [],
+      selectedVehicleId: null,
+      fuelMonthFilter: 'all',
+      maintCatFilter: 'Todas',
+      maintSearch: '',
+      chatHistory: [],
+      selectedFuelType: 'Gasolina',
+      selectedMaintCat: 'Óleo e Filtros',
+      selectedChecklist: new Set(),
+      confirmCallback: null,
+    };
+
+    let db = null;
+    let auth = null;
+    let unsubscribers = [];
+
+    // =========================================================================
+    // UTILITÁRIOS DE FORMATAÇÃO E SEGURANÇA
+    // =========================================================================
+    function escapeHTML(str = '') {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function fmtMoney(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function fmtNum(val, dec = 0) {
+      return Number(val || 0).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-');
+      return d && m && y ? `${d}/${m}/${y}` : iso;
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function monthKey(iso) {
+      return (iso || '').slice(0, 7);
+    }
+
+    function monthLabel(ym) {
+      if (!ym || !ym.includes('-')) return ym;
+      const [y, m] = ym.split('-');
+      const names = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      return `${names[Number(m) - 1] || m}/${y.slice(2)}`;
+    }
+
+    function daysUntil(iso) {
+      if (!iso) return null;
+      const target = new Date(iso + 'T00:00:00');
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      return Math.ceil((target - now) / 86400000);
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    function showAuthFeedback(targetId, msg, type = 'error') {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      el.className = `auth-feedback ${type}`;
+      el.textContent = msg;
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      state.confirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // PERSISTÊNCIA LOCAL (MODO LOCAL TEMPORÁRIO) & TEMA / PRIVACIDADE
+    // =========================================================================
+    function saveLocalState() {
+      if (!state.guestMode) return;
+      try {
+        window.localStorage.setItem(LOCAL_KEY, JSON.stringify({
+          theme: state.theme,
+          privacy: state.privacy,
+          selectedVehicleId: state.selectedVehicleId,
+          vehicles: state.vehicles,
+          fuelLogs: state.fuelLogs,
+          maintLogs: state.maintLogs,
+        }));
+      } catch (_) {}
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = window.localStorage.getItem(LOCAL_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.theme) applyTheme(parsed.theme, false);
+        if (typeof parsed.privacy === 'boolean') applyPrivacy(parsed.privacy, false);
+        state.vehicles = Array.isArray(parsed.vehicles) ? parsed.vehicles : [];
+        state.fuelLogs = Array.isArray(parsed.fuelLogs) ? parsed.fuelLogs : [];
+        state.maintLogs = Array.isArray(parsed.maintLogs) ? parsed.maintLogs : [];
+        state.selectedVehicleId = parsed.selectedVehicleId || state.vehicles[0]?.id || null;
+      } catch (_) {}
+    }
+
+    function applyTheme(theme, persist = true) {
+      state.theme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#09090b' : '#f4f5f7');
+      if (persist) savePreferences();
+      drawConsumptionChart();
+    }
+
+    function applyPrivacy(enabled, persist = true) {
+      state.privacy = !!enabled;
+      document.body.classList.toggle('privacy-on', state.privacy);
+      if (persist) savePreferences();
+    }
+
+    async function savePreferences() {
+      if (state.guestMode) {
+        saveLocalState();
+        return;
+      }
+      if (!state.cloudEnabled || !state.user || !db) return;
+      try {
+        await setDoc(doc(db, 'users', state.user.uid, 'preferences', 'settings'), {
+          theme: state.theme,
+          privacy: state.privacy,
+          selectedVehicleId: state.selectedVehicleId || null,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (err) {
+        console.error('Erro preferências:', err);
+      }
+    }
+
+    // =========================================================================
+    // CONTROLE DE TELAS EXCLUSIVAS (AUTH vs VERIFY vs APP)
+    // =========================================================================
+    function showScreen(screen) {
+      document.getElementById('auth-view').classList.toggle('hidden', screen !== 'auth');
+      document.getElementById('verify-email-view').classList.toggle('hidden', screen !== 'verify');
+      document.getElementById('app').classList.toggle('hidden', screen !== 'app');
+    }
+
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      showAuthFeedback('auth-feedback', '');
+      document.querySelectorAll('.auth-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.authMode === mode);
+      });
+      document.getElementById('auth-submit-btn').textContent =
+        mode === 'login' ? 'Entrar na garagem' : 'Criar conta e verificar e-mail';
+      document.getElementById('btn-forgot-password').classList.toggle('hidden', mode !== 'login');
+    }
+
+    function setCloudStatus(online, text) {
+      const dot = document.getElementById('cloud-dot');
+      const label = document.getElementById('cloud-status-text');
+      if (dot) dot.className = `sync-dot ${online ? 'online' : ''}`;
+      if (label) label.textContent = text;
+    }
+
+    function updateUserProfileUI() {
+      const u = state.user;
+      const name = u ? (u.displayName || u.email?.split('@')[0] || 'Usuário') : 'Visitante';
+      const email = u ? (u.email || '') : 'Modo local';
+      const initials = name.slice(0, 2).toUpperCase();
+      const avatarHTML = u?.photoURL
+        ? `<img src="${escapeHTML(u.photoURL)}" alt="Avatar" />`
+        : escapeHTML(initials);
+
+      ['sidebar-avatar', 'settings-avatar'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = avatarHTML;
+      });
+      ['sidebar-user-name', 'settings-user-name'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = name;
+      });
+      ['sidebar-user-email', 'settings-user-email'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = email;
+      });
+
+      const sBtn = document.getElementById('settings-auth-btn');
+      if (sBtn) {
+        sBtn.textContent = u ? 'Sair' : 'Entrar';
+        sBtn.className = u ? 'btn btn-danger btn-sm' : 'btn btn-primary btn-sm';
+      }
+    }
+
+    function translateAuthError(code) {
+      const map = {
+        'auth/invalid-credential': 'E-mail ou senha incorretos.',
+        'auth/wrong-password': 'Senha incorreta.',
+        'auth/user-not-found': 'Nenhuma conta encontrada com este e-mail.',
+        'auth/email-already-in-use': 'Este e-mail já está em uso. Tente fazer login.',
+        'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
+        'auth/invalid-email': 'Digite um endereço de e-mail válido.',
+        'auth/unauthorized-domain': 'Este domínio ainda não está autorizado no Firebase (Authentication → Settings → Domínios autorizados).',
+        'auth/popup-closed-by-user': 'A janela do Google foi fechada antes de concluir.',
+        'auth/popup-blocked': 'Pop-up bloqueado pelo navegador. Libere e tente novamente.',
+        'auth/too-many-requests': 'Muitas tentativas seguidas. Aguarde alguns instantes.',
+        'auth/network-request-failed': 'Sem conexão com a internet.',
+      };
+      return map[code] || 'Não foi possível concluir o acesso. Tente novamente.';
+    }
+
+    // =========================================================================
+    // FIREBASE AUTH + FIRESTORE REALTIME
+    // =========================================================================
+    function detachListeners() {
+      unsubscribers.forEach(u => { try { u(); } catch (_) {} });
+      unsubscribers = [];
+    }
+
+    function initFirebase() {
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        onAuthStateChanged(auth, async (user) => {
+          detachListeners();
+
+          if (!user) {
+            state.user = null;
+            state.cloudEnabled = false;
+            updateUserProfileUI();
+            if (state.guestMode) {
+              setCloudStatus(false, 'Modo local');
+              showScreen('app');
+              renderAll();
+            } else {
+              state.vehicles = [];
+              state.fuelLogs = [];
+              state.maintLogs = [];
+              state.selectedVehicleId = null;
+              setCloudStatus(false, 'Desconectado');
+              showScreen('auth');
+            }
+            return;
+          }
+
+          const isPasswordUser = user.providerData?.some(p => p.providerId === 'password');
+          if (isPasswordUser && !user.emailVerified) {
+            state.user = user;
+            state.cloudEnabled = false;
+            document.getElementById('verify-email-address').textContent = user.email || '';
+            showAuthFeedback('verify-feedback', '');
+            showScreen('verify');
+            return;
+          }
+
+          state.user = user;
+          state.guestMode = false;
+          state.cloudEnabled = true;
+          state.vehicles = [];
+          state.fuelLogs = [];
+          state.maintLogs = [];
+          updateUserProfileUI();
+          setCloudStatus(true, 'Sincronizado na nuvem');
+          showScreen('app');
+
+          try {
+            const prefSnap = await getDoc(doc(db, 'users', user.uid, 'preferences', 'settings'));
+            if (prefSnap.exists()) {
+              const p = prefSnap.data();
+              if (p.theme) applyTheme(p.theme, false);
+              if (typeof p.privacy === 'boolean') applyPrivacy(p.privacy, false);
+              if (p.selectedVehicleId) state.selectedVehicleId = p.selectedVehicleId;
+            }
+          } catch (e) {
+            console.error('Erro ao ler preferências:', e);
+          }
+
+          setupFirestoreListeners(user.uid);
+        });
+      } catch (err) {
+        console.error('Erro ao inicializar Firebase:', err);
+        setCloudStatus(false, 'Modo local');
+        showScreen('auth');
+      }
+    }
+
+    function setupFirestoreListeners(uid) {
+      const u1 = onSnapshot(collection(db, 'users', uid, 'vehicles'), (snap) => {
+        state.vehicles = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        if (!state.selectedVehicleId || !state.vehicles.some(v => v.id === state.selectedVehicleId)) {
+          state.selectedVehicleId = state.vehicles[0]?.id || null;
+        }
+        renderAll();
+      }, (err) => console.error('Erro vehicles:', err));
+
+      const u2 = onSnapshot(collection(db, 'users', uid, 'fuel_logs'), (snap) => {
+        state.fuelLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }, (err) => console.error('Erro fuel_logs:', err));
+
+      const u3 = onSnapshot(collection(db, 'users', uid, 'maintenance_logs'), (snap) => {
+        state.maintLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }, (err) => console.error('Erro maintenance_logs:', err));
+
+      unsubscribers = [u1, u2, u3];
+    }
+
+    // =========================================================================
+    // CRUD (FIRESTORE + MODO LOCAL)
+    // =========================================================================
+    function getSelectedVehicle() {
+      return state.vehicles.find(v => v.id === state.selectedVehicleId) || state.vehicles[0] || null;
+    }
+
+    async function saveVehicle(data, existingId = null) {
+      if (state.cloudEnabled && state.user) {
+        const uid = state.user.uid;
+        if (existingId) {
+          await updateDoc(doc(db, 'users', uid, 'vehicles', existingId), data);
+          return existingId;
+        }
+        const ref = await addDoc(collection(db, 'users', uid, 'vehicles'), { ...data, createdAt: Date.now() });
+        state.selectedVehicleId = ref.id;
+        savePreferences();
+        return ref.id;
+      } else {
+        if (existingId) {
+          const i = state.vehicles.findIndex(v => v.id === existingId);
+          if (i >= 0) state.vehicles[i] = { ...state.vehicles[i], ...data };
+        } else {
+          const id = 'veh_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          state.vehicles.push({ id, ...data, createdAt: Date.now() });
+          state.selectedVehicleId = id;
+        }
+        saveLocalState();
+        renderAll();
+        return state.selectedVehicleId;
+      }
+    }
+
+    async function deleteVehicle(vehicleId) {
+      if (state.cloudEnabled && state.user) {
+        const uid = state.user.uid;
+        await deleteDoc(doc(db, 'users', uid, 'vehicles', vehicleId));
+        const fs = state.fuelLogs.filter(l => l.vehicleId === vehicleId);
+        const ms = state.maintLogs.filter(l => l.vehicleId === vehicleId);
+        await Promise.all([
+          ...fs.map(l => deleteDoc(doc(db, 'users', uid, 'fuel_logs', l.id))),
+          ...ms.map(l => deleteDoc(doc(db, 'users', uid, 'maintenance_logs', l.id))),
+        ]);
+      } else {
+        state.vehicles = state.vehicles.filter(v => v.id !== vehicleId);
+        state.fuelLogs = state.fuelLogs.filter(l => l.vehicleId !== vehicleId);
+        state.maintLogs = state.maintLogs.filter(l => l.vehicleId !== vehicleId);
+        state.selectedVehicleId = state.vehicles[0]?.id || null;
+        saveLocalState();
+        renderAll();
+      }
+    }
+
+    async function saveFuelLog(data, existingId = null) {
+      if (state.cloudEnabled && state.user) {
+        const uid = state.user.uid;
+        if (existingId) {
+          await updateDoc(doc(db, 'users', uid, 'fuel_logs', existingId), data);
+        } else {
+          await addDoc(collection(db, 'users', uid, 'fuel_logs'), { ...data, createdAt: Date.now() });
+        }
+      } else {
+        if (existingId) {
+          const i = state.fuelLogs.findIndex(l => l.id === existingId);
+          if (i >= 0) state.fuelLogs[i] = { ...state.fuelLogs[i], ...data };
+        } else {
+          state.fuelLogs.push({ id: 'fuel_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), ...data, createdAt: Date.now() });
+        }
+        saveLocalState();
+      }
+
+      const v = getSelectedVehicle();
+      if (v && Number(data.odometro) > Number(v.kmAtual || 0)) {
+        await saveVehicle({ kmAtual: Number(data.odometro) }, v.id);
+      } else if (!state.cloudEnabled) {
+        renderAll();
+      }
+      checkUrgentNotifications();
+    }
+
+    async function deleteFuelLog(id) {
+      if (state.cloudEnabled && state.user) {
+        await deleteDoc(doc(db, 'users', state.user.uid, 'fuel_logs', id));
+      } else {
+        state.fuelLogs = state.fuelLogs.filter(l => l.id !== id);
+        saveLocalState();
+        renderAll();
+      }
+    }
+
+    async function saveMaintLog(data, existingId = null) {
+      if (state.cloudEnabled && state.user) {
+        const uid = state.user.uid;
+        if (existingId) {
+          await updateDoc(doc(db, 'users', uid, 'maintenance_logs', existingId), data);
+        } else {
+          await addDoc(collection(db, 'users', uid, 'maintenance_logs'), { ...data, createdAt: Date.now() });
+        }
+      } else {
+        if (existingId) {
+          const i = state.maintLogs.findIndex(l => l.id === existingId);
+          if (i >= 0) state.maintLogs[i] = { ...state.maintLogs[i], ...data };
+        } else {
+          state.maintLogs.push({ id: 'maint_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), ...data, createdAt: Date.now() });
+        }
+        saveLocalState();
+      }
+
+      const v = getSelectedVehicle();
+      if (v && Number(data.odometro) > Number(v.kmAtual || 0)) {
+        await saveVehicle({ kmAtual: Number(data.odometro) }, v.id);
+      } else if (!state.cloudEnabled) {
+        renderAll();
+      }
+    }
+
+    async function deleteMaintLog(id) {
+      if (state.cloudEnabled && state.user) {
+        await deleteDoc(doc(db, 'users', state.user.uid, 'maintenance_logs', id));
+      } else {
+        state.maintLogs = state.maintLogs.filter(l => l.id !== id);
+        saveLocalState();
+        renderAll();
+      }
+    }
+
+    // =========================================================================
+    // CÁLCULOS DE CONSUMO REAL (KM/L) & ALERTAS
+    // =========================================================================
+    function computeVehicleFuelStats(vehicleId) {
+      const logs = state.fuelLogs
+        .filter(l => l.vehicleId === vehicleId)
+        .slice()
+        .sort((a, b) => (a.odometro - b.odometro) || a.data.localeCompare(b.data));
+
+      let lastFullOdo = null;
+      let accLiters = 0;
+      let accCost = 0;
+
+      const enriched = logs.map(log => {
+        const liters = Number(log.litros || 0);
+        const total = Number(log.valorTotal || 0);
+        const odo = Number(log.odometro || 0);
+        const pricePerL = liters > 0 ? total / liters : 0;
+        let kml = null;
+        let kmDiff = null;
+        let costPerKm = null;
+
+        if (log.tanqueCheio) {
+          if (lastFullOdo !== null && odo > lastFullOdo) {
+            const totalLiters = accLiters + liters;
+            const totalSpend = accCost + total;
+            kmDiff = odo - lastFullOdo;
+            kml = totalLiters > 0 ? kmDiff / totalLiters : null;
+            costPerKm = kmDiff > 0 ? totalSpend / kmDiff : null;
+          }
+          lastFullOdo = odo;
+          accLiters = 0;
+          accCost = 0;
+        } else {
+          if (lastFullOdo !== null) {
+            accLiters += liters;
+            accCost += total;
+          }
+        }
+
+        return { ...log, pricePerL, kml, kmDiff, costPerKm };
+      });
+
+      // Agrupar médias mensais
+      const monthlyMap = {};
+      enriched.forEach(l => {
+        const mk = monthKey(l.data);
+        if (!monthlyMap[mk]) monthlyMap[mk] = { km: 0, liters: 0, cost: 0, kmlList: [] };
+        monthlyMap[mk].cost += Number(l.valorTotal || 0);
+        if (l.kml && l.kmDiff) {
+          monthlyMap[mk].km += l.kmDiff;
+          monthlyMap[mk].liters += l.kmDiff / l.kml;
+          monthlyMap[mk].kmlList.push(l.kml);
+        }
+      });
+
+      const monthlySeries = Object.keys(monthlyMap).sort().map(mk => {
+        const m = monthlyMap[mk];
+        const avgKml = m.liters > 0 ? m.km / m.liters : null;
+        return { month: mk, label: monthLabel(mk), avgKml, cost: m.cost, km: m.km };
+      });
+
+      return { enriched, monthlySeries };
+    }
+
+    function computeAlerts(vehicle) {
+      if (!vehicle) return [];
+      const kmAtual = Number(vehicle.kmAtual || 0);
+      const maint = state.maintLogs.filter(m => m.vehicleId === vehicle.id && (m.proximoKm || m.proximaData));
+
+      // Manter o registro mais recente por categoria+título para evitar alertas duplicados antigos
+      const sorted = maint.slice().sort((a, b) => (b.data || '').localeCompare(a.data || '') || (b.odometro - a.odometro));
+
+      const alerts = sorted.map(m => {
+        const kmLeft = m.proximoKm ? Number(m.proximoKm) - kmAtual : null;
+        const dLeft = m.proximaData ? daysUntil(m.proximaData) : null;
+
+        let severity = 'ok'; // ok | warn | danger
+        let score = 999999;
+
+        if ((kmLeft !== null && kmLeft <= 0) || (dLeft !== null && dLeft <= 0)) {
+          severity = 'danger';
+          score = Math.min(kmLeft ?? 0, (dLeft ?? 0) * 30);
+        } else if ((kmLeft !== null && kmLeft <= 800) || (dLeft !== null && dLeft <= 20)) {
+          severity = 'warn';
+          score = Math.min(kmLeft ?? 9999, (dLeft ?? 999) * 40);
+        } else {
+          score = Math.min(kmLeft ?? 99999, (dLeft ?? 9999) * 50);
+        }
+
+        // Progresso (0 a 100%)
+        let pct = 15;
+        if (m.proximoKm && m.odometro && Number(m.proximoKm) > Number(m.odometro)) {
+          const span = Number(m.proximoKm) - Number(m.odometro);
+          const used = kmAtual - Number(m.odometro);
+          pct = Math.max(0, Math.min(100, (used / span) * 100));
+        }
+
+        return { ...m, kmLeft, dLeft, severity, score, pct };
+      });
+
+      return alerts.sort((a, b) => a.score - b.score);
+    }
+
+    function checkUrgentNotifications() {
+      if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+      const v = getSelectedVehicle();
+      if (!v) return;
+      const urgent = computeAlerts(v).filter(a => (a.kmLeft !== null && a.kmLeft <= 500) || (a.dLeft !== null && a.dLeft <= 15));
+      if (urgent.length > 0) {
+        const top = urgent[0];
+        const detail = top.kmLeft !== null && top.kmLeft <= 500
+          ? (top.kmLeft <= 0 ? `Vencido há ${fmtNum(Math.abs(top.kmLeft))} km` : `Faltam ${fmtNum(top.kmLeft)} km`)
+          : (top.dLeft <= 0 ? `Vencido há ${Math.abs(top.dLeft)} dias` : `Faltam ${top.dLeft} dias`);
+        new Notification(`Piazin Veículos • ${v.nome}`, { body: `${top.titulo}: ${detail}` });
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO COMPLETA
+    // =========================================================================
+    function renderAll() {
+      const v = getSelectedVehicle();
+      const hasVehicles = state.vehicles.length > 0;
+
+      document.getElementById('onboarding-view').classList.toggle('hidden', hasVehicles);
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('hidden', !hasVehicles || p.id !== `tab-${state.activeTab}`);
+      });
+
+      renderSettingsVehicles();
+
+      if (!hasVehicles || !v) {
+        updateAlertBadges(0);
+        return;
+      }
+
+      const fuelStats = computeVehicleFuelStats(v.id);
+      const alerts = computeAlerts(v);
+      const urgentCount = alerts.filter(a => a.severity === 'danger' || a.severity === 'warn').length;
+      updateAlertBadges(urgentCount);
+
+      renderDashboard(v, fuelStats, alerts);
+      renderFuelTab(v, fuelStats);
+      renderMaintTab(v);
+      renderAlertsTab(alerts);
+      renderChatMessages();
+    }
+
+    function updateAlertBadges(count) {
+      const sb = document.getElementById('sidebar-alert-count');
+      const md = document.getElementById('mobile-alert-dot');
+      if (sb) {
+        sb.textContent = count;
+        sb.classList.toggle('hidden', count === 0);
+      }
+      if (md) md.classList.toggle('hidden', count === 0);
+    }
+
+    function renderDashboard(v, fuelStats, alerts) {
+      // Seletor de veículos
+      const sel = document.getElementById('vehicle-select');
+      sel.innerHTML = state.vehicles.map(veh =>
+        `<option value="${escapeHTML(veh.id)}" ${veh.id === v.id ? 'selected' : ''}>${escapeHTML(veh.nome)} (${veh.ano})</option>`
+      ).join('');
+
+      document.getElementById('hero-car-title').textContent = v.nome;
+      document.getElementById('hero-plate').textContent = (v.placa || 'SEMPLACA').toUpperCase();
+      document.getElementById('hero-km').textContent = `${fmtNum(v.kmAtual)} km`;
+      document.getElementById('hero-year-fuel').textContent = `${v.ano} • ${v.combustivel || 'Flex'}`;
+
+      const worst = alerts.some(a => a.severity === 'danger') ? 'danger' : (alerts.some(a => a.severity === 'warn') ? 'warn' : 'ok');
+      const heroBadge = document.getElementById('hero-status-badge');
+      heroBadge.className = `badge badge-${worst}`;
+      heroBadge.textContent = worst === 'danger' ? 'Revisão vencida' : (worst === 'warn' ? 'Atenção próxima' : 'Tudo em dia');
+
+      // KPI 1: Próxima Troca de Óleo
+      const oilAlert = alerts.find(a => (a.categoria || '').toLowerCase().includes('óleo') || (a.titulo || '').toLowerCase().includes('óleo')) || alerts[0];
+      const oilBadge = document.getElementById('kpi-oil-badge');
+      const oilVal = document.getElementById('kpi-oil-val');
+      const oilBar = document.getElementById('kpi-oil-bar');
+      const oilSub = document.getElementById('kpi-oil-sub');
+
+      if (oilAlert) {
+        oilBadge.className = `badge badge-${oilAlert.severity}`;
+        oilBadge.textContent = oilAlert.severity === 'danger' ? 'Vencido' : (oilAlert.severity === 'warn' ? 'Em breve' : 'No prazo');
+        if (oilAlert.kmLeft !== null) {
+          oilVal.textContent = oilAlert.kmLeft <= 0 ? `Passou ${fmtNum(Math.abs(oilAlert.kmLeft))} km` : `${fmtNum(oilAlert.kmLeft)} km`;
+        } else if (oilAlert.dLeft !== null) {
+          oilVal.textContent = oilAlert.dLeft <= 0 ? `Venceu há ${Math.abs(oilAlert.dLeft)}d` : `${oilAlert.dLeft} dias`;
+        } else {
+          oilVal.textContent = 'Agendado';
+        }
+        oilBar.className = `progress-fill fill-${oilAlert.severity}`;
+        oilBar.style.width = `${Math.round(oilAlert.pct)}%`;
+        const parts = [];
+        if (oilAlert.proximoKm) parts.push(`Meta: ${fmtNum(oilAlert.proximoKm)} km`);
+        if (oilAlert.dLeft !== null) parts.push(oilAlert.dLeft >= 0 ? `${oilAlert.dLeft} dias restantes` : `Venceu em ${fmtDate(oilAlert.proximaData)}`);
+        oilSub.textContent = parts.join(' • ') || oilAlert.titulo;
+      } else {
+        oilBadge.className = 'badge badge-neutral';
+        oilBadge.textContent = 'Sem programa';
+        oilVal.textContent = '—';
+        oilBar.style.width = '0%';
+        oilSub.textContent = 'Registre uma troca de óleo para acompanhar';
+      }
+
+      // KPI 2: Consumo do Mês
+      const validMonths = fuelStats.monthlySeries.filter(m => m.avgKml !== null);
+      const currM = validMonths[validMonths.length - 1];
+      const prevM = validMonths[validMonths.length - 2];
+      const kpiFuelVal = document.getElementById('kpi-fuel-val');
+      const kpiFuelDelta = document.getElementById('kpi-fuel-delta');
+      const kpiCostKm = document.getElementById('kpi-cost-km');
+
+      if (currM) {
+        kpiFuelVal.textContent = `${fmtNum(currM.avgKml, 1)} km/L`;
+        if (prevM && prevM.avgKml) {
+          const diff = currM.avgKml - prevM.avgKml;
+          const up = diff >= 0;
+          kpiFuelDelta.className = `badge ${up ? 'badge-ok' : 'badge-danger'}`;
+          kpiFuelDelta.textContent = `${up ? '▲ +' : '▼ '}${fmtNum(diff, 1)} vs ${prevM.label}`;
+        } else {
+          kpiFuelDelta.className = 'badge badge-neutral';
+          kpiFuelDelta.textContent = currM.label;
+        }
+        const cpk = currM.km > 0 ? currM.cost / currM.km : null;
+        kpiCostKm.textContent = cpk ? `${fmtMoney(cpk)}/km` : '—';
+      } else {
+        kpiFuelVal.textContent = '— km/L';
+        kpiFuelDelta.className = 'badge badge-neutral';
+        kpiFuelDelta.textContent = 'Aguardando 2 tanques cheios';
+        kpiCostKm.textContent = '—';
+      }
+
+      // KPI 3: Gastos do Mês (mês atual ou último mês com registros)
+      const nowYM = todayISO().slice(0, 7);
+      const vFuel = fuelStats.enriched;
+      const vMaint = state.maintLogs.filter(m => m.vehicleId === v.id);
+      const fuelThisMonth = vFuel.filter(l => monthKey(l.data) === nowYM).reduce((s, l) => s + Number(l.valorTotal || 0), 0);
+      const maintThisMonth = vMaint.filter(l => monthKey(l.data) === nowYM).reduce((s, l) => s + Number(l.valor || 0), 0);
+
+      document.getElementById('kpi-month-label').textContent = monthLabel(nowYM);
+      document.getElementById('kpi-spend-val').textContent = fmtMoney(fuelThisMonth + maintThisMonth);
+      document.getElementById('kpi-spend-fuel').textContent = fmtMoney(fuelThisMonth);
+      document.getElementById('kpi-spend-maint').textContent = fmtMoney(maintThisMonth);
+
+      // Gráfico mensal
+      drawConsumptionChart(fuelStats.monthlySeries);
+
+      // Timeline recente (últimos 6 eventos)
+      const combined = [
+        ...vFuel.map(f => ({ type: 'fuel', date: f.data, id: f.id, title: `${f.combustivel} • ${fmtNum(f.litros, 1)}L`, sub: `${fmtDate(f.data)} • ${fmtNum(f.odometro)} km${f.kml ? ` • ${fmtNum(f.kml, 1)} km/L` : ''}`, val: f.valorTotal })),
+        ...vMaint.map(m => ({ type: 'maint', date: m.data, id: m.id, title: m.titulo, sub: `${fmtDate(m.data)} • ${m.categoria} • ${fmtNum(m.odometro)} km`, val: m.valor }))
+      ].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 6);
+
+      const tl = document.getElementById('recent-timeline');
+      if (combined.length === 0) {
+        tl.innerHTML = `<div class="empty-state">Nenhuma atividade ainda. Use os botões <strong>+ Abastecer</strong> ou <strong>+ Manutenção</strong> acima.</div>`;
+      } else {
+        tl.innerHTML = combined.map(item => `
+          <div class="list-row">
+            <div class="row-left">
+              <div class="row-icon ${item.type}">
+                ${item.type === 'fuel'
+                  ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><line x1="3" x2="15" y1="22" y2="22"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>`
+                  : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`}
+              </div>
+              <div class="row-info">
+                <div class="row-title">${escapeHTML(item.title)}</div>
+                <div class="row-meta">${escapeHTML(item.sub)}</div>
+              </div>
+            </div>
+            <div class="row-right">
+              <div class="row-val money-val">${fmtMoney(item.val)}</div>
+              <button type="button" class="mini-btn" data-edit-${item.type}="${escapeHTML(item.id)}" title="Editar">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Gráfico minimalista em Canvas Retina (sem depender de libs externas)
+    let lastSeries = [];
+    function drawConsumptionChart(series = lastSeries) {
+      lastSeries = series;
+      const canvas = document.getElementById('consumption-chart');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width;
+      const H = rect.height;
+      const isDark = state.theme === 'dark';
+      const textCol = isDark ? '#a1a1aa' : '#52525b';
+      const gridCol = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(9,9,11,0.08)';
+      const lineCol = '#10b981';
+
+      ctx.clearRect(0, 0, W, H);
+
+      const pts = (series || []).filter(s => s.avgKml !== null).slice(-8);
+      if (pts.length === 0) {
+        ctx.fillStyle = textCol;
+        ctx.font = '500 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Complete o tanque 2 vezes para ver o gráfico de km/L', W / 2, H / 2);
+        return;
+      }
+
+      const padL = 38, padR = 18, padT = 24, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const vals = pts.map(p => p.avgKml);
+      const minV = Math.max(0, Math.floor(Math.min(...vals) - 1.5));
+      const maxV = Math.ceil(Math.max(...vals) + 1.5);
+      const range = Math.max(1, maxV - minV);
+
+      // Linhas de grade
+      ctx.strokeStyle = gridCol;
+      ctx.lineWidth = 1;
+      ctx.font = '500 11px Inter, sans-serif';
+      ctx.fillStyle = textCol;
+      ctx.textAlign = 'right';
+
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH / 3) * i;
+        const val = maxV - (range / 3) * i;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+        ctx.fillText(val.toFixed(1), padL - 8, y + 4);
+      }
+
+      const coords = pts.map((p, idx) => {
+        const x = pts.length === 1 ? padL + plotW / 2 : padL + (plotW / (pts.length - 1)) * idx;
+        const y = padT + plotH - ((p.avgKml - minV) / range) * plotH;
+        return { x, y, ...p };
+      });
+
+      // Área preenchida
+      if (coords.length > 1) {
+        const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+        grad.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
+        grad.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+        ctx.beginPath();
+        ctx.moveTo(coords[0].x, padT + plotH);
+        coords.forEach(c => ctx.lineTo(c.x, c.y));
+        ctx.lineTo(coords[coords.length - 1].x, padT + plotH);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Linha
+        ctx.beginPath();
+        coords.forEach((c, i) => (i === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y)));
+        ctx.strokeStyle = lineCol;
+        ctx.lineWidth = 2.5;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      }
+
+      // Pontos e rótulos
+      coords.forEach(c => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = isDark ? '#121215' : '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = lineCol;
+        ctx.stroke();
+
+        ctx.fillStyle = isDark ? '#f4f4f5' : '#09090b';
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(c.avgKml.toFixed(1), c.x, c.y - 10);
+
+        ctx.fillStyle = textCol;
+        ctx.font = '500 11px Inter, sans-serif';
+        ctx.fillText(c.label, c.x, H - 8);
+      });
+    }
+
+    function renderFuelTab(v, fuelStats) {
+      const months = [...new Set(fuelStats.enriched.map(l => monthKey(l.data)))].sort().reverse();
+      const sel = document.getElementById('fuel-month-filter');
+      sel.innerHTML = `<option value="all">Todos os meses</option>` + months.map(m =>
+        `<option value="${m}" ${state.fuelMonthFilter === m ? 'selected' : ''}>${monthLabel(m)}</option>`
+      ).join('');
+
+      const filtered = fuelStats.enriched
+        .filter(l => state.fuelMonthFilter === 'all' || monthKey(l.data) === state.fuelMonthFilter)
+        .slice()
+        .reverse();
+
+      const sumCost = filtered.reduce((s, l) => s + Number(l.valorTotal || 0), 0);
+      const sumL = filtered.reduce((s, l) => s + Number(l.litros || 0), 0);
+      document.getElementById('fuel-summary-pill').innerHTML = `${filtered.length} registros • ${fmtNum(sumL, 1)}L • <span class="money-val">${fmtMoney(sumCost)}</span>`;
+
+      const list = document.getElementById('fuel-list');
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="card empty-state">Nenhum abastecimento encontrado para este filtro.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(l => `
+        <div class="list-row">
+          <div class="row-left">
+            <div class="row-icon fuel">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><line x1="3" x2="15" y1="22" y2="22"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+            </div>
+            <div class="row-info">
+              <div class="row-title">
+                <span>${escapeHTML(l.combustivel)} • ${fmtNum(l.litros, 2)} L</span>
+                ${l.kml ? `<span class="badge badge-ok">${fmtNum(l.kml, 1)} km/L</span>` : (l.tanqueCheio ? `<span class="badge badge-neutral">Tanque cheio</span>` : `<span class="badge badge-neutral">Parcial</span>`)}
+              </div>
+              <div class="row-meta">${fmtDate(l.data)} • ${fmtNum(l.odometro)} km • <span class="money-val">${fmtMoney(l.pricePerL)}/L</span></div>
+            </div>
+          </div>
+          <div class="row-right">
+            <div class="row-amount">
+              <div class="row-val money-val">${fmtMoney(l.valorTotal)}</div>
+              ${l.kmDiff ? `<div class="row-subval">+${fmtNum(l.kmDiff)} km</div>` : ''}
+            </div>
+            <div class="row-actions">
+              <button type="button" class="mini-btn" data-edit-fuel="${escapeHTML(l.id)}" title="Editar">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </button>
+              <button type="button" class="mini-btn del" data-del-fuel="${escapeHTML(l.id)}" title="Excluir">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMaintTab(v) {
+      const chipsEl = document.getElementById('maint-cat-chips');
+      chipsEl.innerHTML = MAINT_CATEGORIES.map(c =>
+        `<button type="button" class="chip ${state.maintCatFilter === c ? 'active' : ''}" data-filter-cat="${escapeHTML(c)}">${escapeHTML(c)}</button>`
+      ).join('');
+
+      const q = state.maintSearch.trim().toLowerCase();
+      const filtered = state.maintLogs
+        .filter(m => m.vehicleId === v.id)
+        .filter(m => state.maintCatFilter === 'Todas' || m.categoria === state.maintCatFilter)
+        .filter(m => !q || `${m.titulo} ${m.categoria} ${m.oficina || ''} ${(m.itens || []).join(' ')} ${m.observacoes || ''}`.toLowerCase().includes(q))
+        .sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+
+      const list = document.getElementById('maint-list');
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="card empty-state">Nenhuma manutenção encontrada.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(m => `
+        <div class="list-row" style="align-items: flex-start;">
+          <div class="row-left" style="align-items: flex-start;">
+            <div class="row-icon maint">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div class="row-info">
+              <div class="row-title">
+                <span>${escapeHTML(m.titulo)}</span>
+                <span class="badge badge-neutral">${escapeHTML(m.categoria)}</span>
+              </div>
+              <div class="row-meta">${fmtDate(m.data)} • ${fmtNum(m.odometro)} km${m.oficina ? ` • ${escapeHTML(m.oficina)}` : ''}</div>
+              ${(m.itens && m.itens.length) ? `<div class="tag-list">${m.itens.map(it => `<span class="tag">${escapeHTML(it)}</span>`).join('')}</div>` : ''}
+              ${(m.proximoKm || m.proximaData) ? `<div class="row-meta" style="margin-top: 6px;">Próxima: ${m.proximoKm ? `${fmtNum(m.proximoKm)} km` : ''}${m.proximoKm && m.proximaData ? ' ou ' : ''}${m.proximaData ? fmtDate(m.proximaData) : ''}</div>` : ''}
+            </div>
+          </div>
+          <div class="row-right">
+            <div class="row-val money-val">${fmtMoney(m.valor)}</div>
+            <div class="row-actions">
+              <button type="button" class="mini-btn" data-edit-maint="${escapeHTML(m.id)}" title="Editar">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </button>
+              <button type="button" class="mini-btn del" data-del-maint="${escapeHTML(m.id)}" title="Excluir">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAlertsTab(alerts) {
+      const list = document.getElementById('alerts-list');
+      const notifBtn = document.getElementById('btn-enable-notif');
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        notifBtn.textContent = 'Notificações ativas';
+      }
+
+      if (alerts.length === 0) {
+        list.innerHTML = `<div class="card empty-state">Nenhum alerta programado. Ao salvar uma manutenção, defina o próximo km ou data para acompanhar aqui.</div>`;
+        return;
+      }
+
+      list.innerHTML = alerts.map(a => {
+        const statusText = a.severity === 'danger' ? 'Vencido' : (a.severity === 'warn' ? 'Atenção' : 'No prazo');
+        const kmStr = a.kmLeft !== null ? (a.kmLeft <= 0 ? `Passou ${fmtNum(Math.abs(a.kmLeft))} km` : `Faltam ${fmtNum(a.kmLeft)} km`) : '';
+        const dayStr = a.dLeft !== null ? (a.dLeft <= 0 ? `Venceu há ${Math.abs(a.dLeft)}d` : `Faltam ${a.dLeft} dias`) : '';
+        return `
+          <div class="card" style="padding: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;">
+              <div>
+                <div style="font-weight: 700; font-size: 14.5px;">${escapeHTML(a.titulo)}</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">${escapeHTML(a.categoria)} • Última em ${fmtDate(a.data)} (${fmtNum(a.odometro)} km)</div>
+              </div>
+              <span class="badge badge-${a.severity}">${statusText}</span>
+            </div>
+            <div class="progress-track" style="margin-bottom: 10px;">
+              <div class="progress-fill fill-${a.severity}" style="width: ${Math.round(a.pct)}%;"></div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--text-secondary);">
+              <span>${[kmStr, dayStr].filter(Boolean).join(' • ')}</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-maint-modal">Registrar nova troca</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSettingsVehicles() {
+      const el = document.getElementById('settings-vehicles-list');
+      if (!el) return;
+      if (state.vehicles.length === 0) {
+        el.innerHTML = `<div style="font-size: 12.5px; color: var(--text-muted);">Nenhum veículo cadastrado.</div>`;
+        return;
+      }
+      el.innerHTML = state.vehicles.map(v => `
+        <div class="list-row" style="padding: 10px 12px;">
+          <div class="row-info">
+            <div class="row-title">${escapeHTML(v.nome)} (${v.ano})</div>
+            <div class="row-meta">${escapeHTML((v.placa || '').toUpperCase())} • ${fmtNum(v.kmAtual)} km</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn" data-edit-veh="${escapeHTML(v.id)}" title="Editar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+            </button>
+            <button type="button" class="mini-btn del" data-del-veh="${escapeHTML(v.id)}" title="Excluir">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // ASSISTENTE IA (GEMINI API COM CONTEXTO REAL DO VEÍCULO)
+    // =========================================================================
+    function renderChatMessages() {
+      const box = document.getElementById('chat-messages');
+      if (!box) return;
+      if (state.chatHistory.length === 0) {
+        const v = getSelectedVehicle();
+        box.innerHTML = `
+          <div class="chat-bubble ai">Olá! Sou o assistente do <strong>Piazin Veículos</strong>. Já estou vendo os dados reais do seu <strong>${escapeHTML(v ? v.nome : 'veículo')}</strong>. Pergunte sobre troca de óleo, consumo ou revisões!</div>
+        `;
+        return;
+      }
+      box.innerHTML = state.chatHistory.map(m =>
+        `<div class="chat-bubble ${m.role === 'user' ? 'user' : 'ai'}">${escapeHTML(m.text)}</div>`
+      ).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function buildVehicleContext() {
+      const v = getSelectedVehicle();
+      if (!v) return 'Nenhum veículo cadastrado.';
+      const stats = computeVehicleFuelStats(v.id);
+      const alerts = computeAlerts(v);
+      const recentFuel = stats.enriched.slice(-6).map(f =>
+        `${f.data}: ${f.odometro}km, ${f.litros}L ${f.combustivel}, R$${f.valorTotal}, tanqueCheio=${f.tanqueCheio}, media=${f.kml ? f.kml.toFixed(1) + ' km/L' : 'N/A'}`
+      ).join('\n');
+      const recentMaint = state.maintLogs.filter(m => m.vehicleId === v.id).slice(-8).map(m =>
+        `${m.data}: ${m.titulo} (${m.categoria}), ${m.odometro}km, R$${m.valor}, itens=[${(m.itens || []).join(', ')}], proxKm=${m.proximoKm || 'N/A'}, proxData=${m.proximaData || 'N/A'}`
+      ).join('\n');
+      const alertSummary = alerts.map(a =>
+        `${a.titulo}: status=${a.severity}, kmRestantes=${a.kmLeft ?? 'N/A'}, diasRestantes=${a.dLeft ?? 'N/A'}`
+      ).join('\n');
+
+      return `Veículo: ${v.nome} (${v.ano}), Placa: ${v.placa}, Odômetro atual: ${v.kmAtual} km, Combustível: ${v.combustivel}.
+Médias mensais: ${stats.monthlySeries.map(m => `${m.label}: ${m.avgKml ? m.avgKml.toFixed(1) + ' km/L' : 'N/A'} (R$${m.cost.toFixed(0)})`).join(' | ')}
+Últimos abastecimentos:\n${recentFuel || 'Nenhum'}
+Últimas manutenções:\n${recentMaint || 'Nenhuma'}
+Alertas ativos:\n${alertSummary || 'Nenhum'}`;
+    }
+
+    async function askGemini(question) {
+      state.chatHistory.push({ role: 'user', text: question });
+      state.chatHistory.push({ role: 'ai', text: 'Analisando os dados do seu veículo...' });
+      renderChatMessages();
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: question }] }],
+        systemInstruction: {
+          parts: [{
+            text: `Você é o Assistente automotivo do app Piazin Veículos. Responda em Português do Brasil de forma clara, direta e útil, usando os dados reais abaixo:\n\n${buildVehicleContext()}`
+          }]
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      let answer = null;
+
+      for (let i = 0; i <= delays.length; i++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          answer = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (answer) break;
+        } catch (_) {
+          if (i < delays.length) await new Promise(r => setTimeout(r, delays[i]));
+        }
+      }
+
+      if (!answer) {
+        // Fallback inteligente offline com base nos dados reais caso a API não esteja disponível
+        const v = getSelectedVehicle();
+        const alerts = computeAlerts(v);
+        const top = alerts[0];
+        answer = top
+          ? `No momento não consegui conectar à nuvem da IA, mas pelos seus dados locais do ${v.nome} (${fmtNum(v.kmAtual)} km): o alerta mais próximo é "${top.titulo}" (${top.kmLeft !== null ? `faltam ${fmtNum(top.kmLeft)} km` : ''}${top.dLeft !== null ? ` • ${top.dLeft} dias` : ''}).`
+          : `No momento não consegui conectar à nuvem da IA. Tente novamente em alguns instantes.`;
+      }
+
+      state.chatHistory[state.chatHistory.length - 1] = { role: 'ai', text: answer };
+      renderChatMessages();
+    }
+
+    // =========================================================================
+    // MODAIS INTELIGENTES (PRÉVIA EM TEMPO REAL + EDIÇÃO + EXEMPLO)
+    // =========================================================================
+    function updateFuelPreview() {
+      const odo = Number(document.getElementById('fuel-odo').value || 0);
+      const liters = Number(document.getElementById('fuel-liters').value || 0);
+      const total = Number(document.getElementById('fuel-total').value || 0);
+      const isFull = document.getElementById('fuel-full').checked;
+
+      document.getElementById('prev-price-l').textContent = liters > 0 && total > 0 ? fmtMoney(total / liters) : '—';
+
+      const v = getSelectedVehicle();
+      const editId = document.getElementById('fuel-edit-id').value;
+      const prevFull = v ? state.fuelLogs
+        .filter(l => l.vehicleId === v.id && l.id !== editId && l.tanqueCheio && Number(l.odometro) < odo)
+        .sort((a, b) => b.odometro - a.odometro)[0] : null;
+
+      if (prevFull && odo > prevFull.odometro) {
+        const diff = odo - prevFull.odometro;
+        document.getElementById('prev-km-diff').textContent = `${fmtNum(diff)} km`;
+        document.getElementById('prev-kml').textContent = (isFull && liters > 0) ? `${fmtNum(diff / liters, 1)} km/L` : 'Parcial';
+      } else {
+        document.getElementById('prev-km-diff').textContent = '—';
+        document.getElementById('prev-kml').textContent = '—';
+      }
+    }
+
+    function openFuelModal(editId = null) {
+      const v = getSelectedVehicle();
+      if (!v) return;
+      document.getElementById('fuel-edit-id').value = editId || '';
+      document.getElementById('fuel-modal-title').textContent = editId ? 'Editar Abastecimento' : 'Novo Abastecimento';
+
+      if (editId) {
+        const log = state.fuelLogs.find(l => l.id === editId);
+        if (!log) return;
+        state.selectedFuelType = log.combustivel || 'Gasolina';
+        document.getElementById('fuel-date').value = log.data || todayISO();
+        document.getElementById('fuel-odo').value = log.odometro || '';
+        document.getElementById('fuel-liters').value = log.litros || '';
+        document.getElementById('fuel-total').value = log.valorTotal || '';
+        document.getElementById('fuel-full').checked = !!log.tanqueCheio;
+      } else {
+        state.selectedFuelType = v.combustivel === 'Etanol' ? 'Etanol' : (v.combustivel === 'Diesel' ? 'Diesel' : 'Gasolina');
+        document.getElementById('fuel-date').value = todayISO();
+        document.getElementById('fuel-odo').value = v.kmAtual || '';
+        document.getElementById('fuel-liters').value = '';
+        document.getElementById('fuel-total').value = '';
+        document.getElementById('fuel-full').checked = true;
+      }
+
+      document.querySelectorAll('#fuel-type-pills .pill-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.fuelType === state.selectedFuelType);
+      });
+      updateFuelPreview();
+      document.getElementById('fuel-modal').classList.remove('hidden');
+    }
+
+    function openMaintModal(editId = null) {
+      const v = getSelectedVehicle();
+      if (!v) return;
+      document.getElementById('maint-edit-id').value = editId || '';
+      document.getElementById('maint-modal-title').textContent = editId ? 'Editar Manutenção' : 'Nova Manutenção';
+      state.selectedChecklist.clear();
+
+      if (editId) {
+        const m = state.maintLogs.find(x => x.id === editId);
+        if (!m) return;
+        state.selectedMaintCat = m.categoria || 'Óleo e Filtros';
+        (m.itens || []).forEach(it => state.selectedChecklist.add(it));
+        document.getElementById('maint-title').value = m.titulo || '';
+        document.getElementById('maint-date').value = m.data || todayISO();
+        document.getElementById('maint-odo').value = m.odometro || '';
+        document.getElementById('maint-cost').value = m.valor || '';
+        document.getElementById('maint-shop').value = m.oficina || '';
+        document.getElementById('maint-next-km').value = m.proximoKm || '';
+        document.getElementById('maint-next-date').value = m.proximaData || '';
+        document.getElementById('maint-notes').value = m.observacoes || '';
+      } else {
+        state.selectedMaintCat = 'Óleo e Filtros';
+        document.getElementById('maint-title').value = '';
+        document.getElementById('maint-date').value = todayISO();
+        document.getElementById('maint-odo').value = v.kmAtual || '';
+        document.getElementById('maint-cost').value = '';
+        document.getElementById('maint-shop').value = '';
+        document.getElementById('maint-next-km').value = '';
+        document.getElementById('maint-next-date').value = '';
+        document.getElementById('maint-notes').value = '';
+      }
+
+      document.querySelectorAll('#maint-cat-pills .pill-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.maintCat === state.selectedMaintCat);
+      });
+      document.querySelectorAll('#maint-checklist-pills .pill-btn').forEach(b => {
+        b.classList.toggle('active', state.selectedChecklist.has(b.dataset.checkItem));
+      });
+      document.getElementById('maint-modal').classList.remove('hidden');
+    }
+
+    function openVehicleModal(editId = null) {
+      document.getElementById('settings-modal').classList.add('hidden');
+      document.getElementById('vehicle-edit-id').value = editId || '';
+      document.getElementById('vehicle-modal-title').textContent = editId ? 'Editar Veículo' : 'Adicionar Veículo';
+      if (editId) {
+        const v = state.vehicles.find(x => x.id === editId);
+        if (!v) return;
+        document.getElementById('veh-name').value = v.nome || '';
+        document.getElementById('veh-year').value = v.ano || '';
+        document.getElementById('veh-plate').value = v.placa || '';
+        document.getElementById('veh-km').value = v.kmAtual || 0;
+        document.getElementById('veh-fuel').value = v.combustivel || 'Flex';
+      } else {
+        document.getElementById('vehicle-form').reset();
+      }
+      document.getElementById('vehicle-modal').classList.remove('hidden');
+    }
+
+    async function loadSampleData() {
+      document.getElementById('settings-modal').classList.add('hidden');
+      const now = new Date();
+      const isoOffset = (daysAgo) => {
+        const d = new Date(now.getTime() - daysAgo * 86400000);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      const vehId = await saveVehicle({
+        nome: 'VW Polo Highline TSI',
+        ano: 2023,
+        placa: 'RHM4E29',
+        kmAtual: 34250,
+        combustivel: 'Flex'
+      });
+
+      const sampleFuels = [
+        { data: isoOffset(95), odometro: 32100, litros: 40.0, valorTotal: 236.0, combustivel: 'Gasolina', tanqueCheio: true },
+        { data: isoOffset(70), odometro: 32620, litros: 41.2, valorTotal: 245.5, combustivel: 'Gasolina', tanqueCheio: true },
+        { data: isoOffset(42), odometro: 33180, litros: 42.0, valorTotal: 252.0, combustivel: 'Gasolina', tanqueCheio: true },
+        { data: isoOffset(18), odometro: 33710, litros: 38.8, valorTotal: 234.8, combustivel: 'Gasolina', tanqueCheio: true },
+        { data: isoOffset(3),  odometro: 34250, litros: 37.9, valorTotal: 231.2, combustivel: 'Gasolina', tanqueCheio: true },
+      ];
+      for (const f of sampleFuels) await saveFuelLog({ ...f, vehicleId: vehId });
+
+      await saveMaintLog({
+        vehicleId: vehId,
+        categoria: 'Óleo e Filtros',
+        titulo: 'Troca de Óleo 5W40 + Filtros',
+        itens: ['Óleo do Motor', 'Filtro de Óleo', 'Filtro de Ar', 'Filtro de Cabine'],
+        data: isoOffset(140),
+        odometro: 25000,
+        valor: 540.0,
+        oficina: 'Auto Center Piazin',
+        proximoKm: 35000,
+        proximaData: isoOffset(-25),
+        observacoes: 'Óleo sintético 508.88'
+      });
+
+      await saveMaintLog({
+        vehicleId: vehId,
+        categoria: 'Pneus',
+        titulo: 'Alinhamento e Balanceamento',
+        itens: [],
+        data: isoOffset(35),
+        odometro: 33300,
+        valor: 160.0,
+        oficina: 'Centro Automotivo Sul',
+        proximoKm: 43300,
+        proximaData: isoOffset(-150),
+        observacoes: 'Rodízio dianteiro/traseiro'
+      });
+
+      showToast('Dados de exemplo carregados!', 'success');
+    }
+
+    // =========================================================================
+    // EVENTOS
+    // =========================================================================
+    function bindEvents() {
+      // Abas Login / Cadastro
+      document.querySelectorAll('.auth-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => setAuthMode(btn.dataset.authMode));
+      });
+
+      // Login Google
+      document.getElementById('btn-google-login').addEventListener('click', async () => {
+        showAuthFeedback('auth-feedback', '');
+        try {
+          await signInWithPopup(auth, new GoogleAuthProvider());
+          showToast('Login com Google realizado!', 'success');
+        } catch (err) {
+          showAuthFeedback('auth-feedback', translateAuthError(err.code), 'error');
+        }
+      });
+
+      // Login / Cadastro E-mail
+      document.getElementById('auth-email-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        showAuthFeedback('auth-feedback', '');
+        const email = document.getElementById('auth-email').value.trim();
+        const password = document.getElementById('auth-password').value;
+        if (!email || password.length < 6) {
+          showAuthFeedback('auth-feedback', 'Informe um e-mail válido e uma senha com pelo menos 6 caracteres.', 'error');
+          return;
+        }
+        const btn = document.getElementById('auth-submit-btn');
+        btn.disabled = true;
+        try {
+          if (state.authMode === 'login') {
+            const cred = await signInWithEmailAndPassword(auth, email, password);
+            if (cred.user.emailVerified) {
+              showToast('Bem-vindo de volta!', 'success');
+            }
+          } else {
+            const cred = await createUserWithEmailAndPassword(auth, email, password);
+            await sendEmailVerification(cred.user);
+            showToast('Conta criada! Verifique seu e-mail.', 'success');
+          }
+        } catch (err) {
+          showAuthFeedback('auth-feedback', translateAuthError(err.code), 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Esqueci minha senha
+      document.getElementById('btn-forgot-password').addEventListener('click', async () => {
+        const email = document.getElementById('auth-email').value.trim();
+        if (!email) {
+          showAuthFeedback('auth-feedback', 'Digite seu e-mail acima para receber o link de redefinição.', 'error');
+          return;
+        }
+        try {
+          await sendPasswordResetEmail(auth, email);
+          showAuthFeedback('auth-feedback', 'Link de recuperação enviado! Confira sua caixa de entrada e Spam.', 'success');
+        } catch (err) {
+          showAuthFeedback('auth-feedback', translateAuthError(err.code), 'error');
+        }
+      });
+
+      // Modo local temporário
+      document.getElementById('btn-guest-mode').addEventListener('click', () => {
+        state.guestMode = true;
+        loadLocalState();
+        updateUserProfileUI();
+        setCloudStatus(false, 'Modo local');
+        showScreen('app');
+        renderAll();
+        showToast('Modo local ativado.', 'success');
+      });
+
+      // Tela de Verificação de E-mail
+      document.getElementById('btn-check-verified').addEventListener('click', async () => {
+        if (!auth?.currentUser) return;
+        try {
+          await auth.currentUser.reload();
+          if (auth.currentUser.emailVerified) {
+            state.user = auth.currentUser;
+            state.cloudEnabled = true;
+            updateUserProfileUI();
+            setCloudStatus(true, 'Sincronizado na nuvem');
+            showScreen('app');
+            setupFirestoreListeners(auth.currentUser.uid);
+            showToast('E-mail confirmado! Bem-vindo.', 'success');
+          } else {
+            showAuthFeedback('verify-feedback', 'Ainda não detectamos a confirmação. Clique no link enviado ao seu e-mail e tente novamente.', 'error');
+          }
+        } catch (_) {
+          showAuthFeedback('verify-feedback', 'Erro ao consultar status. Tente novamente.', 'error');
+        }
+      });
+
+      document.getElementById('btn-resend-verify').addEventListener('click', async () => {
+        if (!auth?.currentUser) return;
+        try {
+          await sendEmailVerification(auth.currentUser);
+          showAuthFeedback('verify-feedback', 'Novo link enviado! Verifique sua caixa de entrada e Spam.', 'success');
+        } catch (err) {
+          showAuthFeedback('verify-feedback', translateAuthError(err.code), 'error');
+        }
+      });
+
+      document.getElementById('btn-verify-signout').addEventListener('click', async () => {
+        await signOut(auth);
+        showScreen('auth');
+      });
+
+      // Navegação por abas
+      document.querySelectorAll('[data-tab], [data-goto-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab || btn.dataset.gotoTab;
+          state.activeTab = tab;
+          document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+          renderAll();
+        });
+      });
+
+      // Seletor de veículo
+      document.getElementById('vehicle-select').addEventListener('change', (e) => {
+        state.selectedVehicleId = e.target.value;
+        savePreferences();
+        renderAll();
+      });
+
+      // Filtros
+      document.getElementById('fuel-month-filter').addEventListener('change', (e) => {
+        state.fuelMonthFilter = e.target.value;
+        renderAll();
+      });
+      document.getElementById('maint-search').addEventListener('input', (e) => {
+        state.maintSearch = e.target.value;
+        renderAll();
+      });
+
+      // Notificações
+      document.getElementById('btn-enable-notif').addEventListener('click', async () => {
+        if (typeof Notification === 'undefined') {
+          showToast('Seu navegador não suporta notificações.', 'warning');
+          return;
+        }
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          showToast('Notificações ativadas!', 'success');
+          renderAll();
+          checkUrgentNotifications();
+        } else {
+          showToast('Permissão de notificação negada.', 'warning');
+        }
+      });
+
+      // Chat IA
+      document.getElementById('chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('chat-input');
+        const q = inp.value.trim();
+        if (!q) return;
+        inp.value = '';
+        askGemini(q);
+      });
+      document.querySelectorAll('.quick-prompt-btn').forEach(b => {
+        b.addEventListener('click', () => askGemini(b.dataset.prompt));
+      });
+      document.getElementById('btn-clear-chat').addEventListener('click', () => {
+        state.chatHistory = [];
+        renderChatMessages();
+      });
+
+      // Prévia em tempo real no modal de abastecimento
+      ['fuel-odo', 'fuel-liters', 'fuel-total', 'fuel-full'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateFuelPreview);
+        document.getElementById(id).addEventListener('change', updateFuelPreview);
+      });
+
+      // Pílulas nos modais
+      document.querySelectorAll('#fuel-type-pills .pill-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.selectedFuelType = b.dataset.fuelType;
+          document.querySelectorAll('#fuel-type-pills .pill-btn').forEach(x => x.classList.toggle('active', x === b));
+        });
+      });
+
+      document.querySelectorAll('#maint-cat-pills .pill-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.selectedMaintCat = b.dataset.maintCat;
+          document.querySelectorAll('#maint-cat-pills .pill-btn').forEach(x => x.classList.toggle('active', x === b));
+        });
+      });
+
+      document.querySelectorAll('#maint-checklist-pills .pill-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const item = b.dataset.checkItem;
+          if (state.selectedChecklist.has(item)) state.selectedChecklist.delete(item);
+          else state.selectedChecklist.add(item);
+          b.classList.toggle('active', state.selectedChecklist.has(item));
+        });
+      });
+
+      document.querySelectorAll('[data-add-km]').forEach(b => {
+        b.addEventListener('click', () => {
+          const base = Number(document.getElementById('maint-odo').value || getSelectedVehicle()?.kmAtual || 0);
+          document.getElementById('maint-next-km').value = base + Number(b.dataset.addKm);
+        });
+      });
+
+      document.querySelectorAll('[data-add-months]').forEach(b => {
+        b.addEventListener('click', () => {
+          const baseDate = document.getElementById('maint-date').value || todayISO();
+          const d = new Date(baseDate + 'T00:00:00');
+          d.setMonth(d.getMonth() + Number(b.dataset.addMonths));
+          document.getElementById('maint-next-date').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        });
+      });
+
+      // Submits dos Modais
+      document.getElementById('fuel-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const v = getSelectedVehicle();
+        if (!v) return;
+        const editId = document.getElementById('fuel-edit-id').value || null;
+        await saveFuelLog({
+          vehicleId: v.id,
+          combustivel: state.selectedFuelType,
+          data: document.getElementById('fuel-date').value,
+          odometro: Number(document.getElementById('fuel-odo').value),
+          litros: Number(document.getElementById('fuel-liters').value),
+          valorTotal: Number(document.getElementById('fuel-total').value),
+          tanqueCheio: document.getElementById('fuel-full').checked,
+        }, editId);
+        document.getElementById('fuel-modal').classList.add('hidden');
+        showToast(editId ? 'Abastecimento atualizado!' : 'Abastecimento salvo!', 'success');
+      });
+
+      document.getElementById('maint-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const v = getSelectedVehicle();
+        if (!v) return;
+        const editId = document.getElementById('maint-edit-id').value || null;
+        const nextKm = document.getElementById('maint-next-km').value;
+        await saveMaintLog({
+          vehicleId: v.id,
+          categoria: state.selectedMaintCat,
+          titulo: document.getElementById('maint-title').value.trim(),
+          itens: Array.from(state.selectedChecklist),
+          data: document.getElementById('maint-date').value,
+          odometro: Number(document.getElementById('maint-odo').value),
+          valor: Number(document.getElementById('maint-cost').value || 0),
+          oficina: document.getElementById('maint-shop').value.trim(),
+          proximoKm: nextKm ? Number(nextKm) : null,
+          proximaData: document.getElementById('maint-next-date').value || null,
+          observacoes: document.getElementById('maint-notes').value.trim(),
+        }, editId);
+        document.getElementById('maint-modal').classList.add('hidden');
+        showToast(editId ? 'Manutenção atualizada!' : 'Manutenção salva!', 'success');
+      });
+
+      document.getElementById('vehicle-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('vehicle-edit-id').value || null;
+        await saveVehicle({
+          nome: document.getElementById('veh-name').value.trim(),
+          ano: Number(document.getElementById('veh-year').value),
+          placa: document.getElementById('veh-plate').value.trim().toUpperCase(),
+          kmAtual: Number(document.getElementById('veh-km').value || 0),
+          combustivel: document.getElementById('veh-fuel').value,
+        }, editId);
+        document.getElementById('vehicle-modal').classList.add('hidden');
+        showToast(editId ? 'Veículo atualizado!' : 'Veículo adicionado à garagem!', 'success');
+      });
+
+      document.getElementById('odo-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const v = getSelectedVehicle();
+        if (!v) return;
+        await saveVehicle({ kmAtual: Number(document.getElementById('odo-input').value) }, v.id);
+        document.getElementById('odo-modal').classList.add('hidden');
+        showToast('Odômetro atualizado!', 'success');
+        checkUrgentNotifications();
+      });
+
+      // Modal Confirmação
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        state.confirmCallback = null;
+      });
+      document.getElementById('confirm-ok-btn').addEventListener('click', async () => {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        if (state.confirmCallback) await state.confirmCallback();
+        state.confirmCallback = null;
+      });
+
+      // Delegação global de cliques
+      document.addEventListener('click', async (e) => {
+        const closeTarget = e.target.closest('[data-close-modal]');
+        if (closeTarget) {
+          document.getElementById(closeTarget.dataset.closeModal)?.classList.add('hidden');
+          return;
+        }
+        if (e.target.classList.contains('modal-backdrop')) {
+          e.target.classList.add('hidden');
+          return;
+        }
+
+        const actionEl = e.target.closest('[data-action]');
+        if (actionEl) {
+          const act = actionEl.dataset.action;
+          if (act === 'toggle-theme') applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+          if (act === 'toggle-privacy') applyPrivacy(!state.privacy);
+          if (act === 'open-settings') document.getElementById('settings-modal').classList.remove('hidden');
+          if (act === 'open-fuel-modal') openFuelModal();
+          if (act === 'open-maint-modal') openMaintModal();
+          if (act === 'open-vehicle-modal') openVehicleModal();
+          if (act === 'open-odo-modal') {
+            const v = getSelectedVehicle();
+            if (!v) return;
+            document.getElementById('odo-input').value = v.kmAtual || 0;
+            document.getElementById('odo-modal').classList.remove('hidden');
+          }
+          if (act === 'load-sample') loadSampleData();
+          if (act === 'auth-signout') {
+            document.getElementById('settings-modal').classList.add('hidden');
+            if (state.user) {
+              await signOut(auth);
+              showToast('Você saiu da sua conta.', 'success');
+            } else {
+              state.guestMode = false;
+              showScreen('auth');
+            }
+          }
+          return;
+        }
+
+        const catBtn = e.target.closest('[data-filter-cat]');
+        if (catBtn) {
+          state.maintCatFilter = catBtn.dataset.filterCat;
+          renderAll();
+          return;
+        }
+
+        const editFuel = e.target.closest('[data-edit-fuel]');
+        if (editFuel) { openFuelModal(editFuel.dataset.editFuel); return; }
+
+        const delFuel = e.target.closest('[data-del-fuel]');
+        if (delFuel) {
+          openConfirm('Excluir abastecimento', 'Deseja remover este abastecimento permanentemente?', async () => {
+            await deleteFuelLog(delFuel.dataset.delFuel);
+            showToast('Abastecimento removido.', 'success');
+          });
+          return;
+        }
+
+        const editMaint = e.target.closest('[data-edit-maint]');
+        if (editMaint) { openMaintModal(editMaint.dataset.editMaint); return; }
+
+        const delMaint = e.target.closest('[data-del-maint]');
+        if (delMaint) {
+          openConfirm('Excluir manutenção', 'Deseja remover este registro de manutenção?', async () => {
+            await deleteMaintLog(delMaint.dataset.delMaint);
+            showToast('Manutenção removida.', 'success');
+          });
+          return;
+        }
+
+        const editVeh = e.target.closest('[data-edit-veh]');
+        if (editVeh) { openVehicleModal(editVeh.dataset.editVeh); return; }
+
+        const delVeh = e.target.closest('[data-del-veh]');
+        if (delVeh) {
+          openConfirm('Excluir veículo', 'Isso removerá o veículo e todos os abastecimentos e manutenções dele.', async () => {
+            await deleteVehicle(delVeh.dataset.delVeh);
+            showToast('Veículo removido.', 'success');
+          });
+        }
+      });
+
+      window.addEventListener('resize', () => drawConsumptionChart());
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme('dark', false);
+      setAuthMode('login');
+      bindEvents();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
